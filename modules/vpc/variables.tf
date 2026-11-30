@@ -1,11 +1,11 @@
 variable "vpc_cidr" {
   description = "This is VPC Cidr"
-  type = string
+  type        = string
 }
 
 variable "env" {
   description = "The environment for the VPC"
-  type = string
+  type        = string
 }
 
 variable "public_subnet_cidr" {

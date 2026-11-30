@@ -1,6 +1,6 @@
 resource "aws_vpc" "my_vpc" {
-  cidr_block       = var.vpc_cidr
-  instance_tenancy = "default"
+  cidr_block           = var.vpc_cidr
+  instance_tenancy     = "default"
   enable_dns_hostnames = true
 
   tags = {
@@ -11,9 +11,9 @@ resource "aws_vpc" "my_vpc" {
 
 
 resource "aws_subnet" "public_subnet" {
-  vpc_id     = aws_vpc.my_vpc.id
-  cidr_block = var.public_subnet_cidr
-  availability_zone  = var.subnet_az
+  vpc_id            = aws_vpc.my_vpc.id
+  cidr_block        = var.public_subnet_cidr
+  availability_zone = var.subnet_az
 
 
   tags = {
@@ -40,7 +40,7 @@ resource "aws_route_table" "public_rtable" {
     gateway_id = aws_internet_gateway.igw.id
   }
 
-  
+
   tags = {
     Name = "${var.env}-public-rt"
   }
@@ -67,15 +67,15 @@ resource "aws_security_group" "allow_all_traffic" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-    egress {
-        description = "All traffic"
-        from_port   = 0
-        to_port     = 0
-        protocol    = "-1"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
+  egress {
+    description = "All traffic"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
-  tags  =  {
+  tags = {
     Name = "${var.env}-SG"
   }
 
